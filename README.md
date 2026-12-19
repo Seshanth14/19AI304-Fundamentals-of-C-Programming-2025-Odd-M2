@@ -56,7 +56,46 @@
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    // Step 3 & 4: Declare float variables for marks and average
+    float math, science, english;
+    float average;
+
+    // Step 5 & 6: Prompt and read marks for three subjects
+    printf("Enter marks for Math, Science, and English: ");
+    scanf("%f %f %f", &math, &science, &english);
+
+    // Step 7: Calculate average using float division
+    average = (math + science + english) / 3.0f;
+
+    // Display average up to two decimal places
+    printf("Average Marks: %.2f\n", average);
+
+    // Steps 8 to 10: Determine grade using nested if-else with float literals
+    if (average >= 90.0f) {
+        printf("Grade: A\n");
+    } else {
+        if (average >= 75.0f) {
+            printf("Grade: B\n");
+        } else {
+            if (average >= 50.0f) {
+                printf("Grade: C\n");
+            } else {
+                printf("Grade: F\n");
+            }
+        }
+    }
+
+    return 0;
+}
+
 # Output:
+Enter marks for Math, Science, and English: 82.5 76.0 80.0
+Average Marks: 79.50
+Grade: B
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -88,7 +127,35 @@ Thus, the program was implemented and executed successfully, and the required ou
   Stop
 
 # Program:
+#include <stdio.h>
+
+int main() {
+    // Step 3: Declare and initialize number with 15
+    int number = 15;
+
+    // Step 4: Declare loop counter variable i
+    int i;
+
+    // Step 5: Loop from i = 1 to i = 10 and print the multiplication table
+    for (i = 1; i <= 10; i++) {
+        printf("%d x %d = %d\n", number, i, number * i);
+    }
+
+    return 0;
+}
+
 # Output:
+15 x 1 = 15
+15 x 2 = 30
+15 x 3 = 45
+15 x 4 = 60
+15 x 5 = 75
+15 x 6 = 90
+15 x 7 = 105
+15 x 8 = 120
+15 x 9 = 135
+15 x 10 = 150
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -131,7 +198,44 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    // Step 3: Declare and initialize variables
+    int n, i = 2, f = 0;
+
+    // Step 4: Read the value of n from the user
+    printf("Enter a positive integer: ");
+    scanf("%d", &n);
+
+    // Handle edge cases for numbers less than or equal to 1
+    if (n <= 1) {
+        f = 1;
+    }
+
+    // Step 5: Check divisibility from i = 2 to n - 1 using a while loop
+    while (i <= n - 1) {
+        if (n % i == 0) {
+            f = 1;
+            break;
+        }
+        i++;
+    }
+
+    // Step 6: Display result based on flag f
+    if (f == 0) {
+        printf("%d is a prime number.\n", n);
+    } else {
+        printf("%d is not a prime number.\n", n);
+    }
+
+    return 0;
+}
+
 # Output:
+Enter a positive integer: 17
+17 is a prime number.
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -179,7 +283,55 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    // Step 3: Declare variables
+    int i, j, n, k;
+
+    // Step 4: Read the value of n from the user
+    printf("Enter the value of n: ");
+    scanf("%d", &n);
+
+    // Step 5 to 7: Outer loop for rows from i = 1 to n
+    for (i = 1; i <= n; i++) {
+        // Step 6.1: First inner loop for j from i to n
+        for (j = i; j <= n; j++) {
+            if (i == 1 || j == i) {
+                printf("%d", j);
+            } else {
+                printf(" ");
+            }
+        }
+
+        // Step 6.2: Set k = j - 2 (note: j is n + 1 here, so k becomes n - 1)
+        k = j - 2;
+
+        // Step 6.3 & 6.4: Second inner loop for j from 1 to i - 1
+        for (j = 1; j <= i - 1; j++) {
+            if (i == n || j == i - 1) {
+                printf("%d", k);
+            } else {
+                printf(" ");
+            }
+            k--;
+        }
+
+        // Step 6.5: Move to the next line
+        printf("\n");
+    }
+
+    return 0;
+}
+
 # Output:
+Enter the value of n: 5
+12345
+2   4
+3   3
+4   2
+54321
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -232,6 +384,47 @@ Thus, the program was implemented and executed successfully, and the required ou
   Decrease i by 1 and go back to Step 6.
 ### Step 8:
   Stop
+  # Program:
+  #include <stdio.h>
+
+int main() {
+    // Step 3: Declare integer variables i and j
+    int i, j;
+
+    // Step 4: Print 0 on the first line
+    printf("0\n");
+
+    // Step 5 to 7: Loop i from 7 down to 1
+    for (i = 7; i >= 1; i--) {
+        // Step 6.1: Print increasing sequence from i to 7
+        for (j = i; j <= 7; j++) {
+            printf("%d ", j);
+        }
+
+        // Step 6.2: Print 0 in the center
+        printf("0 ");
+
+        // Step 6.3: Print decreasing sequence from 7 down to i
+        for (j = 7; j >= i; j--) {
+            printf("%d ", j);
+        }
+
+        // Step 6.4: Move to the next line
+        printf("\n");
+    }
+
+    return 0;
+}
+# Output:
+0
+7 0 7 
+6 7 0 7 6 
+5 6 7 0 7 6 5 
+4 5 6 7 0 7 6 5 4 
+3 4 5 6 7 0 7 6 5 4 3 
+2 3 4 5 6 7 0 7 6 5 4 3 2 
+1 2 3 4 5 6 7 0 7 6 5 4 3 2 1 
+
 # Result:
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
